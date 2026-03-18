@@ -73,10 +73,11 @@ func main() {
 
 func createStore() (store.Store, func(), error) {
 	storeType := os.Getenv("STORE")
+	fmt.Println(storeType)
 	if storeType == "" {
 		storeType = "memory" //the default is memory version
 	}
-
+	fmt.Println(storeType)
 	switch storeType {
 	case "memory":
 		st := store.NewMemoryStore()
@@ -85,6 +86,7 @@ func createStore() (store.Store, func(), error) {
 
 	case "sqlite":
 		path := os.Getenv("SQLITE_PATH")
+		fmt.Println("Starting in SQLITE DB")
 		if path == "" {
 			path = "data.db"
 		}

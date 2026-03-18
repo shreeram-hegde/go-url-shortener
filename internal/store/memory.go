@@ -11,7 +11,7 @@ import (
 var ErrNotFound = errors.New("url not found")
 
 type MemoryStore struct {
-	mu   sync.RWMutex         //This is needed for concurency as we are gonna use Goroutines
+	mu   sync.RWMutex         //This is needed for concurency as we are using Goroutines
 	data map[string]model.URL //Here URL is a struct that has both longURL and short code version of the url
 }
 
